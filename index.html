@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#140a1f">
+<title>Feliz cumpleaños 🎂</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Pinyon+Script&family=Fraunces:ital,opsz,wght@1,9..144,300..700&display=swap" rel="stylesheet">
+<style>
+:root{--noche:#140a1f;--ciruela:#2a1238;--rosa:#e8a0b4;--oro:#f2cf8e;--luz:#fff4e6;--tenue:#c9b5d6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at top,var(--ciruela),var(--noche) 70%) fixed;color:var(--luz);font-family:'Cormorant Garamond',Georgia,serif;font-size:1.2rem;line-height:1.7;overflow-x:hidden}
+body.cerrado{overflow:hidden}
+h1,h2,.script{font-family:'Pinyon Script',cursive;font-weight:400;color:var(--oro)}
+h2{font-size:clamp(2.4rem,7vw,3.8rem);text-align:center;margin-bottom:2rem;line-height:1.2}
+section{max-width:1000px;margin:0 auto;padding:5rem 1.4rem}
+#estrellas{position:fixed;inset:0;z-index:0;pointer-events:none}
+main,#puerta{position:relative;z-index:1}
+
+/* PUERTA: la vela */
+#puerta{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4rem;background:var(--noche);text-align:center;padding:1rem;transition:opacity 1.6s ease,visibility 1.6s}
+#puerta.abierta{opacity:0;visibility:hidden}
+#puerta p{color:var(--tenue);font-style:italic;font-size:1.3rem}
+#puerta h1{font-size:clamp(2.6rem,9vw,4.5rem)}
+.vela{position:relative;width:26px;height:110px;background:linear-gradient(90deg,#f6d9e0,#fff,#f6d9e0);border-radius:4px;cursor:pointer;border:0;margin-top:3rem;box-shadow:0 0 60px 10px rgba(242,207,142,.25)}
+.vela::before{content:"";position:absolute;left:50%;top:-10px;width:2px;height:10px;background:#444;transform:translateX(-50%)}
+.llama{position:absolute;left:50%;top:-52px;width:20px;height:40px;margin-left:-10px;background:radial-gradient(ellipse at 50% 70%,#fff 10%,var(--oro) 45%,#ff9a3c 75%,transparent 76%);border-radius:50% 50% 50% 50%/65% 65% 35% 35%;transform-origin:50% 100%;animation:titila 1.2s ease-in-out infinite;filter:drop-shadow(0 0 14px #ffb347)}
+.vela.apagada .llama{animation:none;opacity:0;transform:scale(.2);transition:all .5s}
+@keyframes titila{0%,100%{transform:scale(1) rotate(-2deg)}50%{transform:scale(1.08,.94) rotate(2deg)}}
+.humo{position:absolute;left:50%;top:-30px;width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.4);opacity:0}
+.vela.apagada .humo{animation:humo 2s ease-out}
+@keyframes humo{0%{opacity:.7;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-30%,-120px) scale(14)}}
+
+/* HEROE */
+.heroe{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.heroe .script{font-size:clamp(1.8rem,5vw,2.6rem);color:var(--rosa)}
+.heroe h1{font-size:clamp(4rem,16vw,9rem);line-height:1;margin:.3rem 0 1rem;text-shadow:0 0 40px rgba(242,207,142,.35)}
+.heroe .sub{font-style:italic;color:var(--tenue);max-width:30ch}
+.bajar{margin-top:3rem;color:var(--rosa);font-size:2rem;text-decoration:none;animation:rebota 2s infinite}
+@keyframes rebota{50%{transform:translateY(10px)}}
+
+/* CONTADOR */
+.contador{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:1rem;text-align:center}
+.contador div{border:1px solid rgba(242,207,142,.3);border-radius:50%/40%;padding:1.2rem .5rem;background:rgba(255,255,255,.03)}
+.contador b{display:block;font-size:2.6rem;font-weight:600;color:var(--oro);line-height:1}
+.contador span{font-size:1rem;color:var(--tenue)}
+.nota{text-align:center;color:var(--tenue);font-style:italic;margin-top:1.4rem}
+
+/* HISTORIA */
+.linea{position:relative;margin-left:14px;border-left:1px solid rgba(232,160,180,.5)}
+.hito{position:relative;padding:0 0 3rem 2rem}
+.hito::before{content:"♥";position:absolute;left:-9px;top:0;color:var(--rosa);font-size:1rem;background:var(--noche);line-height:1}
+.hito time{color:var(--rosa);font-style:italic}
+.hito h3{font-size:1.7rem;font-weight:600;color:var(--oro);line-height:1.3}
+.hito img{width:100%;max-width:420px;border-radius:6px;margin-top:1rem;display:block}
+
+/* GALERIA */
+.galeria{columns:3 220px;column-gap:1rem}
+.foto{break-inside:avoid;margin-bottom:1rem;cursor:zoom-in;overflow:hidden;border-radius:4px;background:var(--ciruela);position:relative}
+.foto img{width:100%;display:block;transition:transform .6s}
+.foto:hover img{transform:scale(1.05)}
+.foto.vacia{aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;font-size:2.4rem;color:var(--rosa);border:1px dashed var(--rosa)}
+#visor{position:fixed;inset:0;z-index:60;background:rgba(10,4,16,.94);display:none;align-items:center;justify-content:center;flex-direction:column;gap:1rem;padding:1.5rem}
+#visor.on{display:flex}
+#visor img{max-width:100%;max-height:80vh;border-radius:4px}
+#visor p{font-style:italic;color:var(--tenue)}
+
+/* RAZONES */
+.razones{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1rem}
+.carta{display:block;width:100%;perspective:900px;height:150px;cursor:pointer;border:0;background:none;color:inherit;font:inherit}
+.carta .in{position:relative;width:100%;height:100%;transition:transform .7s;transform-style:preserve-3d}
+.carta.v .in{transform:rotateY(180deg)}
+.carta .cara{position:absolute;inset:0;backface-visibility:hidden;display:flex;align-items:center;justify-content:center;text-align:center;padding:1rem;border-radius:8px;border:1px solid rgba(242,207,142,.35)}
+.carta .f{background:linear-gradient(145deg,var(--ciruela),#431a55);font-size:2.2rem;color:var(--rosa)}
+.carta .b{background:var(--luz);color:var(--noche);transform:rotateY(180deg);font-size:1.15rem;font-weight:600;line-height:1.35}
+
+/* CARTA */
+.papel{background:var(--luz);color:#3a2230;padding:clamp(1.6rem,5vw,3.5rem);border-radius:4px;box-shadow:0 20px 60px rgba(0,0,0,.5);max-width:700px;margin:auto;font-size:1.3rem}
+.papel .script{color:#a0405f;font-size:2.2rem;display:block;margin-bottom:1rem}
+.papel p{margin-bottom:1rem}
+.papel .firma{text-align:right;font-family:'Pinyon Script',cursive;font-size:2rem;color:#a0405f}
+
+/* DESEO FINAL */
+.final{text-align:center;padding-bottom:8rem}
+.boton{font:inherit;font-size:1.3rem;color:var(--noche);background:linear-gradient(135deg,var(--oro),var(--rosa));border:0;padding:.9rem 2.2rem;border-radius:99px;cursor:pointer;margin-top:1rem;box-shadow:0 8px 30px rgba(232,160,180,.35)}
+.boton:hover{filter:brightness(1.1)}
+#deseo{margin-top:2rem;font-size:1.6rem;color:var(--oro);min-height:4rem}
+
+/* MUSICA */
+#musica{position:fixed;right:1rem;bottom:1rem;z-index:40;width:48px;height:48px;border-radius:50%;border:1px solid var(--oro);background:rgba(20,10,31,.85);color:var(--oro);font-size:1.3rem;cursor:pointer}
+#musica.suena{animation:gira 6s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+
+.flota{position:fixed;bottom:-30px;z-index:0;pointer-events:none;color:var(--rosa);animation:sube linear forwards}
+@keyframes sube{to{transform:translateY(-115vh) rotate(40deg);opacity:0}}
+canvas#conf{position:fixed;inset:0;z-index:70;pointer-events:none}
+.rev{opacity:0;transform:translateY(24px);transition:all 1s}
+.rev.on{opacity:1;transform:none}
+:focus-visible{outline:2px solid var(--oro);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}}
+
+/* ===== MÓVIL ===== */
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+button{touch-action:manipulation}
+#puerta{height:100vh;height:100dvh;padding-top:max(1rem,env(safe-area-inset-top));padding-bottom:max(1rem,env(safe-area-inset-bottom))}
+.heroe{min-height:100vh;min-height:100svh}
+.vela::after{content:"";position:absolute;inset:-70px -45px -10px}
+#musica{right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));width:52px;height:52px}
+#visor{touch-action:pan-y}
+#visor button{position:absolute;width:48px;height:48px;border-radius:50%;border:1px solid var(--oro);background:rgba(20,10,31,.75);color:var(--oro);font-size:1.5rem;cursor:pointer;z-index:2}
+#visor .vx{top:max(1rem,env(safe-area-inset-top));right:1rem}
+#visor .vn{top:50%;margin-top:-24px}
+#visor .vp{left:.6rem}#visor .vs{right:.6rem}
+@media (hover:none){.foto:hover img{transform:none}.boton:hover{filter:none}}
+@media (max-width:600px){
+ body{font-size:1.15rem}
+ section{padding:3.5rem 1.1rem}
+ .contador{grid-template-columns:repeat(3,1fr);gap:.6rem}
+ .contador div{padding:.9rem .2rem}
+ .contador b{font-size:2rem}
+ .galeria{columns:2;column-gap:.6rem}
+ .foto{margin-bottom:.6rem}
+ .razones{grid-template-columns:1fr 1fr;gap:.6rem}
+ .carta .b{font-size:1rem;padding:.6rem}
+ .papel{font-size:1.18rem}
+ .hito{padding-left:1.4rem}
+ .boton{width:100%}
+ #visor .vn{top:auto;bottom:max(1.2rem,env(safe-area-inset-bottom));margin:0}
+}
+@media (max-height:520px) and (orientation:landscape){#puerta{gap:.5rem}.vela{margin-top:2rem;height:70px}.heroe{min-height:auto;padding:3rem 0}}
+
+/* ===== TIPOGRAFÍA Y EFECTOS ===== */
+h2{font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:300;letter-spacing:-.01em}
+.heroe{position:relative;isolation:isolate;overflow:hidden}
+.heroe::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(20,10,31,.5),var(--noche) 92%),var(--hf) center/cover;opacity:0;transition:opacity 2.5s;animation:kb 26s ease-in-out infinite alternate}
+.heroe.conFoto::before{opacity:1}
+@keyframes kb{to{transform:scale(1.12) translateY(-1%)}}
+.heroe h1{font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:300;font-size:clamp(3.4rem,15vw,8rem);letter-spacing:-.02em;line-height:1.05;padding:0 .5rem;text-shadow:0 0 50px rgba(242,207,142,.45)}
+.heroe h1 .w{display:inline-block;white-space:nowrap}
+.heroe h1 span{display:inline-block;opacity:0;transform:translateY(.5em) rotate(5deg)}
+.dentro .heroe h1 span{animation:letra 1.1s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes letra{to{opacity:1;transform:none}}
+.heroe .script{opacity:0}
+.dentro .heroe .script,.dentro .heroe .sub,.dentro .bajar{animation:aparece 1.6s ease forwards}
+.dentro .heroe .sub{animation-delay:1.4s}.dentro .bajar{animation-delay:2s}
+.heroe .sub,.bajar{opacity:0}
+.heroe .sub{font-size:1.35rem}
+@keyframes aparece{to{opacity:1}}
+.hito h3{font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:400;font-size:1.6rem}
+.contador b{font-family:'Fraunces',Georgia,serif;font-weight:300}
+.carta .b{font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:400;font-size:1.05rem}
+.papel p{opacity:0;transform:translateY(12px);transition:all 1.1s}
+.on .papel p{opacity:1;transform:none;transition-delay:calc(var(--i)*.9s)}
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--rosa),var(--oro));z-index:45}
+.toque{position:fixed;pointer-events:none;z-index:80;color:var(--rosa);animation:toque 1s ease-out forwards}
+@keyframes toque{to{transform:translate(var(--dx),var(--dy)) scale(.4);opacity:0}}
+@media (prefers-reduced-motion:reduce){.heroe h1 span,.heroe .script,.heroe .sub,.bajar,.papel p{opacity:1!important;transform:none!important}.heroe::before{animation:none}}
+#u3d{height:min(72vh,640px);min-height:420px;border-radius:18px;touch-action:pan-y;cursor:grab;position:relative;overflow:hidden;background:radial-gradient(ellipse at center,rgba(232,160,180,.14),transparent 70%);border:1px solid rgba(242,207,142,.15)}
+#u3d:active{cursor:grabbing}
+#u3d canvas{display:block;width:100%;height:100%}
+.apodo{font-family:'Pinyon Script',cursive;color:var(--rosa);font-size:clamp(2rem,7vw,3rem);min-height:1.6em;opacity:0;transition:opacity .7s}
+.dentro .apodo.v{opacity:1}
+#c3d{height:min(70vh,560px);min-height:400px;border-radius:18px;touch-action:pan-y;cursor:grab;overflow:hidden;background:radial-gradient(ellipse at 50% 60%,rgba(242,207,142,.16),transparent 70%);border:1px solid rgba(242,207,142,.15)}
+#c3d canvas{display:block;width:100%;height:100%}
+#uInfo{position:absolute;left:0;right:0;bottom:.9rem;text-align:center;font-style:italic;color:var(--oro);pointer-events:none;opacity:0;transition:opacity .5s;text-shadow:0 0 10px #000}
+#u3d.sel #uInfo{opacity:1}
+.toque.t{font-family:'Pinyon Script',cursive;white-space:nowrap;color:var(--oro)}
+.vales{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem}
+.vale{position:relative;font:inherit;font-size:1.25rem;line-height:1.35;text-align:left;color:var(--noche);background:var(--luz);border:0;border-left:6px dashed var(--rosa);border-radius:10px;padding:1.1rem 1rem 1.1rem 1.2rem;cursor:pointer;transition:opacity .4s,transform .3s}
+.vale small{display:block;color:#a0405f;font-style:italic;font-size:1rem}
+.vale.ok{opacity:.6;transform:scale(.98)}
+.vale.ok::after{content:"CANJEADO ♥";position:absolute;right:.7rem;top:.7rem;border:2px solid #a0405f;color:#a0405f;padding:.05rem .5rem;border-radius:4px;transform:rotate(-8deg);font-weight:600;font-size:.9rem}
+#r3d{height:min(74vh,600px);min-height:420px;border-radius:18px;touch-action:pan-y;cursor:grab;overflow:hidden;background:radial-gradient(ellipse at 50% 55%,rgba(214,58,92,.18),transparent 70%);border:1px solid rgba(242,207,142,.15)}
+#r3d canvas{display:block;width:100%;height:100%}
+.final{padding-bottom:2rem}
+.vmarco{max-width:760px;margin:auto;border-radius:16px;padding:6px;background:linear-gradient(135deg,var(--oro),var(--rosa),var(--oro));box-shadow:0 0 60px rgba(242,207,142,.2)}
+.vmarco video{display:block;width:100%;max-height:78vh;border-radius:11px;background:#000}
+.regalos{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center}
+.regalo{font:inherit;color:var(--luz);width:min(100%,220px);min-height:170px;background:rgba(255,255,255,.04);border:1px solid rgba(242,207,142,.3);border-radius:16px;padding:1rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem}
+.regalo .ic{font-size:3.4rem;display:block;animation:agita 3s ease-in-out infinite}
+.regalo .tx{font-style:italic;color:var(--oro);display:none;font-size:1.15rem;line-height:1.35}
+.regalo.abierto .tx{display:block}.regalo.abierto .ic{animation:none}
+@keyframes agita{0%,86%,100%{transform:rotate(0)}90%{transform:rotate(-9deg)}94%{transform:rotate(9deg)}98%{transform:rotate(-5deg)}}
+
+/* ===== NUEVO: celeste, contador, sobre, voz, cielo y final ===== */
+:root{--celeste:#9fd8f5}
+#prog{background:linear-gradient(90deg,var(--rosa),var(--celeste),var(--oro))}
+:focus-visible{outline-color:var(--celeste)}
+.nota{color:#c4dcef}
+.contador div:nth-child(even){border-color:rgba(159,216,245,.55);background:rgba(159,216,245,.08)}
+.contador div:nth-child(even) b{color:var(--celeste)}
+.carta:nth-child(even) .f{color:var(--celeste);border-color:rgba(159,216,245,.55)}
+.final{padding-bottom:8rem}
+.sobre{display:block;position:relative;width:min(100%,360px);aspect-ratio:3/2;margin:0 auto;border:0;cursor:pointer;background:var(--celeste);border-radius:10px;box-shadow:0 20px 50px rgba(0,0,0,.45),0 0 40px rgba(159,216,245,.25);perspective:700px;transition:transform .8s .5s,opacity .8s .5s}
+.sobre::before{content:"";position:absolute;inset:0;border-radius:10px;background:#bfe6fa;clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
+.sobre .solapa{position:absolute;left:0;top:0;width:100%;height:58%;background:#86c9ec;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s}
+.sobre .sello{position:absolute;left:50%;top:56%;width:62px;height:62px;margin:-31px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8fab,#a31545);color:#fff;font-size:1.7rem;line-height:62px;box-shadow:0 4px 12px rgba(0,0,0,.35);transition:opacity .4s}
+.sobre.abre .solapa{transform:rotateX(180deg)}
+.sobre.abre .sello{opacity:0}
+.sobre.abre{transform:translateY(30px);opacity:0}
+#carta #papel,#carta.abierta .sobre,#carta.abierta #sobreNota{display:none}
+#carta.abierta #papel{display:block;animation:sale 1s both}
+#carta.abierta .papel p{animation:sale 1.1s both;animation-delay:calc(var(--i)*.9s)}
+@keyframes sale{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+#voz{text-align:center}
+#btnVoz{background:linear-gradient(135deg,var(--celeste),#d9f1fd)}
+#vozBarra{width:min(100%,320px);height:5px;margin:1.4rem auto 0;border-radius:9px;background:rgba(159,216,245,.2);overflow:hidden}
+#vozBarra i{display:block;height:100%;width:0;background:var(--celeste)}
+#u3d,#c3d,#r3d{border-color:rgba(159,216,245,.45)}
+.vmarco{background:linear-gradient(135deg,var(--oro),#9fd8f5,var(--rosa))}
+#l3d{height:min(82vh,700px);min-height:500px;border-radius:18px;touch-action:pan-y;cursor:grab;overflow:hidden;background:radial-gradient(ellipse at 50% 50%,rgba(159,216,245,.2),rgba(10,16,40,.55) 75%);border:1px solid rgba(159,216,245,.3)}
+#l3d canvas,#fin3d canvas{display:block;width:100%;height:100%}
+#fin3d{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100dvh;z-index:65;background:rgba(12,6,24,.9);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+#fin3d.on{opacity:1;visibility:visible}
+#fin3d::after{content:"Toca para cerrar";position:absolute;left:0;right:0;bottom:max(1.4rem,env(safe-area-inset-bottom));text-align:center;font-style:italic;color:#c4e6fa}
+/* ===== PORTADA DE ENTRADA ===== */
+#puerta{gap:1rem;overflow:hidden;background:radial-gradient(ellipse at 50% 60%,#3a1a52,var(--noche) 70%)}
+#p3d{position:absolute;inset:0;z-index:-1;pointer-events:none}
+#p3d canvas{display:block;width:100%;height:100%}
+#pIntro{position:absolute;left:1.5rem;right:1.5rem;top:50%;transform:translateY(-50%);font:italic 300 clamp(1.6rem,6vw,2.4rem)/1.4 'Fraunces',Georgia,serif;color:var(--luz);text-shadow:0 0 24px #9fd8f5;opacity:0;transition:opacity .7s;pointer-events:none}
+#puerta #pIntro.v{opacity:1}
+#puerta>:not(#p3d):not(#pIntro){transition:opacity 1.2s,transform 1.2s}
+#puerta.intro>:not(#p3d):not(#pIntro){opacity:0;transform:translateY(20px);pointer-events:none}
+#puerta h1{line-height:1.2;padding:0 .4rem;background:linear-gradient(100deg,var(--oro),#fff 25%,#9fd8f5 50%,var(--rosa) 75%,var(--oro));background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brilla 6s linear infinite;filter:drop-shadow(0 0 18px rgba(159,216,245,.45))}
+@keyframes brilla{to{background-position:-250% 0}}
+#puerta .vela{flex:none;z-index:2;margin-top:3.2rem}
+.pastelito{flex:none;position:relative;width:150px;height:64px;margin-top:-1rem;border-radius:14px 14px 20px 20px;background:linear-gradient(#9fd8f5 0 30%,#e8a0b4 30% 62%,#fff4e6 62% 70%,#e8a0b4 70%);box-shadow:0 14px 40px rgba(159,216,245,.35)}
+.pastelito::before{content:"";position:absolute;left:0;right:0;top:17px;height:14px;background:radial-gradient(circle at 50% 0,#9fd8f5 9px,transparent 10px) 0 0/21.4px 14px}
+.pastelito::after{content:"";position:absolute;left:-18px;right:-18px;bottom:-7px;height:8px;border-radius:9px;background:var(--oro)}
+#puerta .pista{animation:late 1.8s ease-in-out infinite;color:#c4e6fa}
+#puerta .audifonos{font-size:1rem}
+@keyframes late{50%{opacity:.5}}
+#puerta.soplada::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,#fff,#9fd8f5 35%,transparent 70%);animation:destello 1.6s .5s both;pointer-events:none}
+@keyframes destello{0%{opacity:0;transform:scale(.2)}55%{opacity:.9}100%{opacity:0;transform:scale(2)}}
+@media (max-height:620px){.pastelito,#puerta .audifonos{display:none}#puerta .vela{margin-top:2.4rem;height:70px}}
+/* sin franja blanca al deslizar en el celular */
+html{background:#140a1f;color-scheme:dark;overscroll-behavior-y:none}
+body{background:transparent;min-height:100vh}
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:100vh;height:100lvh;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at top,var(--ciruela),var(--noche) 70%)}
+</style>
+</head>
+<body class="cerrado">
+<canvas id="estrellas"></canvas>
+<canvas id="conf"></canvas>
+<div id="prog"></div>
+
+<!-- La vela que ella sopla para entrar -->
+<div id="puerta">
+  <p id="pTop">Hay algo preparado para ti</p>
+  <h1 class="script" id="pNombre"></h1>
+  <button class="vela" id="vela" aria-label="Apagar la vela para entrar"><span class="llama"></span><span class="humo"></span></button>
+  <div class="pastelito" aria-hidden="true"></div>
+  <p class="pista">Toca la vela para apagarla y pide un deseo</p>
+  <p class="audifonos">🎧 Sube el volumen</p>
+  <p id="pIntro" aria-live="polite"></p>
+  <div id="p3d" aria-hidden="true"></div>
+</div>
+
+<audio id="audio" loop preload="auto"></audio>
+<button id="musica" aria-label="Música">♪</button>
+
+<main>
+  <header class="heroe" id="inicio">
+    <span class="script">Feliz cumpleaños</span>
+    <h1 id="hNombre"></h1>
+    <p class="apodo" id="hApodo"></p>
+    <p class="sub" id="hSub"></p>
+    <a class="bajar" href="#pastel" aria-label="Bajar">⌄</a>
+  </header>
+
+  <section id="tiempo" class="rev">
+    <h2>Nuestro tiempo juntos</h2>
+    <div class="contador" id="contador"></div>
+    <p class="nota">Y cada segundo cuenta</p>
+  </section>
+
+  <section id="pastel" class="rev">
+    <h2>Tu pastel</h2>
+    <div id="c3d" aria-label="Pastel de cumpleaños en 3D"></div>
+    <p class="nota" id="cCap">Gíralo con el dedo · toca el pastel para apagar las velas</p>
+  </section>
+
+  <section id="universo" class="rev">
+    <h2>Nuestro universo</h2>
+    <p class="nota" style="margin:-1rem 0 1rem">Gira el universo con el dedo · inclina tu celular · toca una foto para inspeccionarla</p>
+    <div id="u3d" aria-label="Corazón en 3D con nuestras fotos girando alrededor"><div id="uInfo">Gira la foto con el dedo · toca para volver</div></div>
+  </section>
+
+  <section id="video" class="rev">
+    <h2 id="vTit"></h2>
+    <div class="vmarco"><video id="vid" playsinline controls preload="metadata"></video></div>
+    <p class="nota" id="vNota"></p>
+  </section>
+
+  <section id="rosas" class="rev">
+    <h2>Rosas para ti</h2>
+    <div id="r3d" aria-label="Ramo de rosas en 3D"></div>
+    <p class="nota" id="rCap">Gíralo con el dedo · toca una rosa</p>
+  </section>
+
+  <section id="razones" class="rev">
+    <h2>Razones por las que te amo</h2>
+    <p class="nota" style="margin:-1rem 0 2rem">Toca cada carta</p>
+    <div class="razones" id="razones"></div>
+  </section>
+
+  <section id="cielo" class="rev">
+    <h2>Escrito en las estrellas</h2>
+    <div id="l3d" aria-label="Constelación en 3D con las iniciales J y L sobre Saturno"></div>
+    <p class="nota">Gíralo con el dedo · tócalo para volver a dibujarlo y ver brillar los anillos</p>
+  </section>
+
+  <section id="voz" class="rev">
+    <h2>Escúchame</h2>
+    <button class="boton" id="btnVoz">▶ Oír mi mensaje</button>
+    <div id="vozBarra"><i></i></div>
+    <audio id="vozAudio" preload="metadata"></audio>
+  </section>
+
+  <section id="carta" class="rev">
+    <h2>Una carta para ti</h2>
+    <button class="sobre" id="sobre" aria-label="Abrir el sobre"><span class="solapa"></span><span class="sello">♥</span></button>
+    <p class="nota" id="sobreNota">Toca el sello para abrirlo</p>
+    <div class="papel" id="papel"></div>
+  </section>
+
+  <section id="regalos" class="rev">
+    <h2 id="rgTit"></h2>
+    <p class="nota" id="rgMsg" style="font-size:1.35rem;max-width:34ch;margin:0 auto 2rem"></p>
+    <div class="regalos" id="rgBox"></div>
+    <p class="script" id="rgFin" style="text-align:center;font-size:2.6rem;margin-top:2.5rem"></p>
+  </section>
+
+  <section class="final rev">
+    <h2>Y ahora, tu sorpresa</h2>
+    <p class="nota" id="notaFinal"></p>
+    <button class="boton" id="btnDeseo">Abrir mi regalo</button>
+    <p class="script" id="deseo"></p>
+  </section>
+</main>
+<div id="fin3d" aria-hidden="true"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ============================================================
+   ✏️  AQUÍ CAMBIAS TODO. No necesitas tocar nada más abajo.
+   ============================================================ */
+const CONFIG = {
+  nombre: "Mi Niña Hermosa",                 // 👉 Su nombre (ej: "Valeria")
+  apodoIntro: "Hay algo preparado para ti",
+  intro: ["En un universo tan grande…", "nació la persona más bonita", "y hoy es su día"],   // 👉 Frases de entrada
+  apodos: ["bubucita", "mi amor", "mi vida", "mi niña", "mi gordita", "beybi"],   // 👉 Tus apodos para ella (aparecen por toda la página)
+  edad: 23,                          // 👉 Los años que cumple (se ve sobre el pastel). Pon 0 para ocultarlo
+  fotoPortada: "fotos/portada.jpg",   // 👉 Foto de fondo de la portada (la mejor foto de ustedes). Si no existe, se omite
+  subtitulo: "Hoy el mundo celebra el día en que naciste, y yo celebro que te encontré.",
+
+  // 👉 Desde cuándo están juntos (AÑO-MES-DÍA y hora). ¡CAMBIA ESTA FECHA!
+  desde: "2024-01-01T00:00:00",
+  // 👉 Tu mensaje de voz (grábalo y ponlo en la carpeta "musica")
+  voz: "musica/voz.mp3",
+  iniciales: ["J", "L"],              // constelación (dibujada para J y L)
+  apodoFinal: "bubucita",             // apodo que forman los fuegos finales
+
+  // 👉 Ruta de tu canción (pon el archivo en la carpeta "musica")
+  musica: "musica/cancion.mp3",
+
+  // 👉 Tu video (ponlo en la carpeta "video"). Si el archivo no existe, la sección se oculta sola
+  video: "video/nuestro-video.mp4",
+  videoTitulo: "Nuestro video",
+  videoNota: "Dale play, es para ti 💛",
+
+  // 👉 Galería: pon tus fotos en la carpeta "fotos". Agrega o quita líneas libremente
+  fotos: [
+    { src: "fotos/1.jpg", pie: "Mi sonrisa favorita" },
+    { src: "fotos/2.jpg", pie: "Aquella tarde" },
+    { src: "fotos/3.jpg", pie: "Cuando nadie miraba" },
+    { src: "fotos/4.jpg", pie: "Contigo todo es mejor" },
+    { src: "fotos/5.jpg", pie: "Nuestro lugar" },
+    { src: "fotos/6.jpg", pie: "Mi persona favorita" }
+  ],
+
+  // 👉 Tus razones (se muestran como cartas que se voltean)
+  razones: [
+    "Por cómo te ríes de tus propios chistes",
+    "Porque conviertes cualquier día normal en uno especial",
+    "Por tu forma de cuidarme sin que te lo pida",
+    "Porque a tu lado me siento en casa",
+    "Por tu mirada cuando crees que no te veo",
+    "Porque me haces querer ser mejor",
+    "Por todos los planes que aún nos faltan",
+    "Simplemente porque eres tú"
+  ],
+
+  // 👉 Tu carta. Cada línea es un párrafo. Escríbela con el corazón
+  carta: [
+    "Bubucita:",
+    "No sé cómo agradecerte por existir, mi vida. Desde que llegaste todo tiene más color, más calma y más sentido.",
+    "Hoy cumples un año más y quiero que sepas que eres lo mejor que me ha pasado, mi niña. Gracias por tu paciencia, por tus abrazos y por elegirme cada día.",
+    "Te prometo seguir cuidándote, haciéndote reír y amándote como el primer día, o más, mi gordita hermosa.",
+    "Feliz cumpleaños, beybi. Te amo."
+  ],
+  firma: "Tu Gordito Dudu",                 // 👉 Tu nombre o apodo
+
+  // 👉 Sección final: sus regalos que están en casa
+  regalosTitulo: "Tus regalos ya están en casa",
+  regalosMensaje: "Todo lo que preparé para ti ya está esperándote. Cuando llegues, te los doy uno por uno, con muchos abrazos y besos.",
+  regalos: ["Algo que siempre has querido", "Un detalle hecho pensando en ti", "Una sorpresa que no te imaginas"],   // 👉 Pistas (una por regalo). Agrega o quita
+  regalosFinal: "Te amo, mi vida",
+
+  notaFinal: "Pide un deseo… y ábrelo.",
+  deseoFinal: "Mi deseo es pasar todos tus cumpleaños contigo. 💍"   // 👉 El mensaje sorpresa final
+};
+/* ============================================================ */
+
+const $ = s => document.querySelector(s);
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pickApodo = () => CONFIG.apodos[Math.floor(Math.random()*CONFIG.apodos.length)];
+
+/* Textos básicos */
+$('#pTop').textContent = CONFIG.apodoIntro + ', ' + pickApodo();
+$('#pNombre').textContent = CONFIG.nombre;
+$('#hNombre').setAttribute('aria-label', CONFIG.nombre); const ni = [0];
+$('#hNombre').innerHTML = CONFIG.nombre.split(' ').map(w => `<i class="w">${[...w].map(c => `<span aria-hidden="true" style="animation-delay:${(ni[0]++)*.09+.4}s">${esc(c)}</span>`).join('')}</i> `).join('');
+if (CONFIG.fotoPortada) { const t = new Image(); t.onload = () => { const h = $('#inicio'); h.style.setProperty('--hf', `url("${CONFIG.fotoPortada}")`); h.classList.add('conFoto'); }; t.src = CONFIG.fotoPortada; }
+$('#hSub').textContent = CONFIG.subtitulo;
+$('#notaFinal').textContent = CONFIG.notaFinal;
+document.title = "Feliz cumpleaños, " + CONFIG.nombre + " 🎂";
+
+/* Apodos que cambian en la portada */
+(function () { const e = $('#hApodo'); let i = 0;
+  const n = () => { e.classList.remove('v'); setTimeout(() => { e.textContent = CONFIG.apodos[i++ % CONFIG.apodos.length]; e.classList.add('v'); }, 700); };
+  n(); setInterval(n, 3200); })();
+
+/* Video (pausa la música mientras se reproduce) */
+(function () { const v = $('#vid'); $('#vTit').textContent = CONFIG.videoTitulo || 'Nuestro video'; $('#vNota').textContent = CONFIG.videoNota || '';
+  if (!CONFIG.video) { $('#video').style.display = 'none'; return; }
+  v.src = CONFIG.video; v.onerror = () => $('#video').style.display = 'none'; let mus = false;
+  v.onplay = () => { mus = !audio.paused; audio.pause(); estado(); };
+  v.onpause = v.onended = () => { if (mus) { mus = false; audio.play().catch(() => {}); setTimeout(estado, 120); } }; })();
+
+/* Regalos */
+$('#rgTit').textContent = CONFIG.regalosTitulo; $('#rgMsg').textContent = CONFIG.regalosMensaje; $('#rgFin').textContent = CONFIG.regalosFinal;
+$('#rgBox').innerHTML = CONFIG.regalos.map((t, i) => `<button class="regalo"><span class="ic" style="animation-delay:${i*.7}s">🎁</span><span class="tx">${esc(t)}</span></button>`).join('');
+document.querySelectorAll('.regalo').forEach(b => b.onclick = () => { b.classList.add('abierto'); b.querySelector('.ic').textContent = '💝'; confeti(70); navigator.vibrate && navigator.vibrate(30); });
+
+/* Razones */
+$('#razones').innerHTML = CONFIG.razones.map(r => `
+  <button class="carta" aria-label="Carta"><div class="in"><div class="cara f">♥</div><div class="cara b">${esc(r)}</div></div></button>`).join('');
+document.querySelectorAll('.carta').forEach(c => c.onclick = () => c.classList.toggle('v'));
+
+/* Carta */
+$('#papel').innerHTML = CONFIG.carta.map((p, i) => i === 0 ? `<span class="script">${esc(p)}</span>` : `<p>${esc(p)}</p>`).join('') +
+  `<p class="firma">${esc(CONFIG.firma)}</p>`;
+document.querySelectorAll('.papel p').forEach((e, i) => e.style.setProperty('--i', i));
+
+/* Música */
+const audio = $('#audio'), btn = $('#musica');
+audio.src = CONFIG.musica; audio.volume = .7;
+const estado = () => btn.classList.toggle('suena', !audio.paused);
+btn.onclick = () => { audio.paused ? audio.play().catch(() => {}) : audio.pause(); setTimeout(estado, 80); };
+audio.onerror = () => btn.style.display = 'none';
+
+/* Estrellas */
+const cv = $('#estrellas'), cx = cv.getContext('2d'); let est = [];
+function ajusta() { cv.width = innerWidth; cv.height = innerHeight; est = Array.from({length: innerWidth < 600 ? 60 : 120}, () => ({x: Math.random()*cv.width, y: Math.random()*cv.height, r: Math.random()*1.3+.2, p: Math.random()*6})); }
+function dibuja(t) { cx.clearRect(0,0,cv.width,cv.height); est.forEach(s => { cx.globalAlpha = .35 + .65*Math.abs(Math.sin(t/1500 + s.p)); cx.fillStyle = s.p < 2 ? '#9fd8f5' : '#fff4e6'; cx.beginPath(); cx.arc(s.x,s.y,s.r,0,7); cx.fill(); }); requestAnimationFrame(dibuja); }
+ajusta(); addEventListener('resize', ajusta); requestAnimationFrame(dibuja);
+
+/* Corazones flotantes */
+function corazon() {
+  const e = document.createElement('div'); e.className = 'flota'; e.textContent = Math.random() > .3 ? '♥' : '✦';
+  e.style.left = Math.random()*100 + 'vw'; e.style.fontSize = (10 + Math.random()*22) + 'px';
+  e.style.opacity = .25 + Math.random()*.4; e.style.animationDuration = (9 + Math.random()*9) + 's';
+  document.body.appendChild(e); setTimeout(() => e.remove(), 19000);
+}
+
+/* Confeti */
+const cc = $('#conf'), kx = cc.getContext('2d'); let piezas = [], corre = false;
+function confeti(n = 160) {
+  if (innerWidth < 600) n = Math.round(n * .6);
+  cc.width = innerWidth; cc.height = innerHeight;
+  const col = ['#f2cf8e','#e8a0b4','#fff4e6','#9fd8f5','#ff9a3c'];
+  for (let i = 0; i < n; i++) piezas.push({x: innerWidth/2, y: innerHeight*.6, vx: (Math.random()-.5)*16, vy: -Math.random()*18-4, w: 6+Math.random()*6, c: col[i%5], a: Math.random()*6, va: (Math.random()-.5)*.4});
+  if (!corre) { corre = true; ciclo(); }
+}
+function ciclo() {
+  kx.clearRect(0,0,cc.width,cc.height);
+  piezas.forEach(p => {
+    if (p.dot) { p.vy += .06; p.vx *= .985; p.vy *= .985; p.x += p.vx; p.y += p.vy; p.l -= .011; kx.globalAlpha = Math.max(p.l, 0); kx.fillStyle = p.c; kx.shadowColor = p.c; kx.shadowBlur = 8; kx.beginPath(); kx.arc(p.x, p.y, p.w, 0, 7); kx.fill(); kx.shadowBlur = 0; kx.globalAlpha = 1; return; }
+    p.vy += .35; p.x += p.vx; p.y += p.vy; p.a += p.va; kx.save(); kx.translate(p.x,p.y); kx.rotate(p.a); kx.fillStyle = p.c; kx.fillRect(-p.w/2,-p.w/4,p.w,p.w/2); kx.restore(); });
+  piezas = piezas.filter(p => p.dot ? p.l > 0 : p.y < cc.height + 30);
+  piezas.length ? requestAnimationFrame(ciclo) : (corre = false, kx.clearRect(0,0,cc.width,cc.height));
+}
+
+function fuegos() {
+  cc.width = innerWidth; cc.height = innerHeight; let k = 0;
+  const iv = setInterval(() => {
+    const x = innerWidth*(.15 + Math.random()*.7), y = innerHeight*(.15 + Math.random()*.4), col = ['#f2cf8e','#e8a0b4','#fff4e6','#ff9a3c'][k % 4];
+    for (let i = 0; i < 70; i++) { const a = Math.random()*6.283, v = 2 + Math.random()*5; piezas.push({x, y, vx: Math.cos(a)*v, vy: Math.sin(a)*v, w: 2.6, c: col, l: 1, dot: 1}); }
+    navigator.vibrate && navigator.vibrate(40);
+    if (!corre) { corre = true; ciclo(); }
+    if (++k >= 9) clearInterval(iv);
+  }, 450);
+}
+
+/* Entrar: apagar la vela */
+$('#vela').onclick = function () {
+  this.classList.add('apagada'); try { navigator.wakeLock && navigator.wakeLock.request('screen').catch(() => {}); } catch (e) {} navigator.vibrate && navigator.vibrate(60); window.activaGiro && window.activaGiro();
+  audio.play().catch(() => {}); setTimeout(estado, 200);
+  setTimeout(() => {
+    $('#puerta').classList.add('abierta'); document.body.classList.remove('cerrado'); document.body.classList.add('dentro');
+    confeti(220); setInterval(corazon, 1100);
+  }, 1300);
+};
+
+/* Aparición al hacer scroll */
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && (e.target.classList.add('on'), io.unobserve(e.target))), {threshold: .12});
+document.querySelectorAll('.rev').forEach(e => io.observe(e));
+
+/* ===== THREE.JS ===== */
+const GIRO = {x: 0, y: 0};
+window.activaGiro = () => {
+  const add = () => addEventListener('deviceorientation', e => { if (e.gamma == null) return; GIRO.x = Math.max(-1, Math.min(1, e.gamma/30)); GIRO.y = Math.max(-1, Math.min(1, (e.beta - 45)/30)); });
+  if (typeof DeviceOrientationEvent !== 'undefined' && DeviceOrientationEvent.requestPermission) DeviceOrientationEvent.requestPermission().then(r => r === 'granted' && add()).catch(() => {}); else add();
+};
+function mkTxt(w, h, fn) { const k = document.createElement('canvas'); k.width = w; k.height = h; const x = k.getContext('2d'), t = new THREE.CanvasTexture(k);
+  const d = () => { x.clearRect(0,0,w,h); fn(x,w,h); t.needsUpdate = true; }; d(); document.fonts && document.fonts.ready.then(d); return t; }
+function wrap(x, t, cx, y, mw, lh) { let l = ''; t.split(' ').forEach(w => { const n = l + w + ' '; if (x.measureText(n).width > mw && l) { x.fillText(l, cx, y); y += lh; l = w + ' '; } else l = n; }); x.fillText(l, cx, y); }
+function mkRender(box, fov, near) { const mob = innerWidth < 600, R = new THREE.WebGLRenderer({antialias: !mob, alpha: true});
+  R.setPixelRatio(Math.min(devicePixelRatio, 2)); box.appendChild(R.domElement);
+  return {R, mob, el: R.domElement, sc: new THREE.Scene(), cam: new THREE.PerspectiveCamera(fov, 1, near, 400)}; }
+function vigila(box, loop) { let on = false, run = false; const f = t => { if (!on) { run = false; return; } run = true; loop(t*.001); requestAnimationFrame(f); };
+  new IntersectionObserver(e => { on = e[0].isIntersecting; if (on && !run) requestAnimationFrame(f); }).observe(box); return () => on; }
+
+/* --- Universo: corazón + fotos que se inspeccionan --- */
+(function () {
+  const box = $('#u3d');
+  if (typeof THREE === 'undefined') { $('#universo').style.display = 'none'; return; }
+  const {R, mob, el, sc, cam} = mkRender(box, 55, .1), F = CONFIG.fotos; cam.position.set(0, 4, 56);
+  const N = mob ? 2600 : 4200, pos = new Float32Array(N*3), col = new Float32Array(N*3), c1 = new THREE.Color('#e8a0b4'), c2 = new THREE.Color('#f2cf8e'), c = new THREE.Color();
+  for (let i = 0; i < N; i++) {
+    const t = Math.random()*Math.PI*2, r = Math.random() < .55 ? 1 : Math.sqrt(Math.random());
+    const x = 16*Math.pow(Math.sin(t),3), y = 13*Math.cos(t) - 5*Math.cos(2*t) - 2*Math.cos(3*t) - Math.cos(4*t);
+    pos[i*3] = x*.55*r + (Math.random()-.5)*.5; pos[i*3+1] = y*.55*r + 1.5 + (Math.random()-.5)*.5; pos[i*3+2] = (Math.random()-.5)*9*Math.sqrt(1 - r*r*.85);
+    c.copy(c1).lerp(c2, Math.random()*.8); if (Math.random() < .18) c.set('#9fd8f5'); col[i*3] = c.r; col[i*3+1] = c.g; col[i*3+2] = c.b;
+  }
+  const tgt = pos.slice(), st0 = new Float32Array(N*3); for (let i = 0; i < N*3; i++) st0[i] = (Math.random()-.5)*130; pos.set(st0);
+  let asm = 0, asmOn = false;
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  const heart = new THREE.Points(g, new THREE.PointsMaterial({size: mob ? .55 : .42, vertexColors: true, transparent: true, opacity: .95, blending: THREE.AdditiveBlending, depthWrite: false})); sc.add(heart);
+  const sp = new Float32Array(1800); for (let i = 0; i < 600; i++) { const a = Math.random()*6.283, b = Math.acos(2*Math.random()-1), d = 90 + Math.random()*60; sp[i*3] = d*Math.sin(b)*Math.cos(a); sp[i*3+1] = d*Math.cos(b); sp[i*3+2] = d*Math.sin(b)*Math.sin(a); }
+  const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(sp, 3)); sc.add(new THREE.Points(sg, new THREE.PointsMaterial({size: .6, color: 0xfff4e6, transparent: true, opacity: .7})));
+
+  // Apodos flotando dentro del universo
+  const nick = new THREE.Group(); sc.add(nick);
+  CONFIG.apodos.forEach((n, i) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({transparent: true, depthWrite: false, map: mkTxt(512, 128, (x, w, h) => { x.fillStyle = i % 2 ? '#e8a0b4' : '#f2cf8e'; x.font = '84px "Pinyon Script", cursive'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.shadowColor = '#e8a0b4'; x.shadowBlur = 18; x.fillText(n, w/2, h/2); })}));
+    const a = i / CONFIG.apodos.length * 6.283 + .5; s.scale.set(12, 3, 1); s.position.set(Math.cos(a)*14, ((i % 3) - 1)*7, Math.sin(a)*14); nick.add(s); });
+
+  // Fotos (con reverso con mensaje)
+  const ring = new THREE.Group(); ring.rotation.x = .22; sc.add(ring);
+  const meshes = [], rad = Math.min(18 + F.length*.9, 34);
+  const back = (f, ap) => mkTxt(384, Math.round(384/ap), (x, w, h) => { const gr = x.createLinearGradient(0,0,w,h); gr.addColorStop(0,'#431a55'); gr.addColorStop(1,'#2a1238'); x.fillStyle = gr; x.fillRect(0,0,w,h);
+    x.strokeStyle = '#f2cf8e'; x.lineWidth = 4; x.strokeRect(14,14,w-28,h-28); x.textAlign = 'center'; x.fillStyle = '#e8a0b4'; x.font = '54px serif'; x.fillText('♥', w/2, h*.22);
+    x.fillStyle = '#fff4e6'; x.font = 'italic 30px Fraunces, Georgia, serif'; wrap(x, f.pie || 'Contigo, siempre', w/2, h*.4, w-90, 40); x.fillStyle = '#f2cf8e'; x.font = '50px "Pinyon Script", cursive'; x.fillText(f.ap, w/2, h - 55); });
+  F.forEach((f, i) => {
+    f.ap = pickApodo();
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(1,1), new THREE.MeshBasicMaterial({side: THREE.FrontSide, map: mkTxt(192, 256, (x, w, h) => { const gr = x.createLinearGradient(0,0,w,h); gr.addColorStop(0,'#431a55'); gr.addColorStop(1,'#2a1238'); x.fillStyle = gr; x.fillRect(0,0,w,h); x.fillStyle = '#e8a0b4'; x.font = '80px serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('♥', w/2, h/2); })}));
+    m.scale.set(6, 8, 1);
+    const b = new THREE.Mesh(new THREE.PlaneGeometry(1,1), new THREE.MeshBasicMaterial({color: 0xf2cf8e, side: THREE.DoubleSide})); b.scale.set(1.05, 1.04, 1); b.position.z = -.025; m.add(b);
+    const bk = new THREE.Mesh(new THREE.PlaneGeometry(1,1), new THREE.MeshBasicMaterial({map: back(f, .75)})); bk.rotation.y = Math.PI; bk.position.z = -.05; m.add(bk);
+    const a = i / F.length * Math.PI * 2; m.position.set(Math.cos(a)*rad, Math.sin(a*2)*3, Math.sin(a)*rad);
+    new THREE.TextureLoader().load(f.src, t => { m.material.map = t; m.material.needsUpdate = true; const asp = t.image.width / t.image.height; m.scale.set(8*asp, 8, 1); bk.material.map = back(f, asp); }, undefined, () => { f.roto = true; });
+    ring.add(m); meshes.push(m);
+  });
+  new ResizeObserver(() => { const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; R.setSize(w, h); cam.aspect = w/h; cam.position.z = w/h < .8 ? 90 : 56; cam.updateProjectionMatrix(); }).observe(box);
+
+  // Inspeccionar: la foto vuela hacia ti y se gira con el dedo
+  let act = null, drag = false, lx = 0, ly = 0, sx = 0, st = 0, vel = 0;
+  const rc = new THREE.Raycaster(), v2 = new THREE.Vector2(), tp = new THREE.Vector3(), ts = new THREE.Vector3(), tv = new THREE.Vector3(), tq = new THREE.Quaternion(), qu = new THREE.Quaternion(), eu = new THREE.Euler();
+  function abre(i) { const m = meshes[i]; if (F[i].roto) return; const base = m.scale.clone(), home = m.position.clone(); sc.attach(m);
+    const vh = 2*22*Math.tan(27.5*Math.PI/180), vw = vh*cam.aspect, f = Math.min(vh*.72/base.y, vw*.85/base.x);
+    act = {m, ph: 'sel', base, home, ts: new THREE.Vector3(base.x*f, base.y*f, 1), rx: 0, ry: 0}; box.classList.add('sel'); box.style.touchAction = 'none'; navigator.vibrate && navigator.vibrate(20); }
+  function toca(e) { if (act) { act.ph = 'close'; return; } const r = el.getBoundingClientRect(); v2.set((e.clientX - r.left)/r.width*2 - 1, -((e.clientY - r.top)/r.height)*2 + 1);
+    rc.setFromCamera(v2, cam); const h = rc.intersectObjects(meshes, false); if (h.length) abre(meshes.indexOf(h[0].object)); }
+  el.addEventListener('pointerdown', e => { drag = true; lx = sx = e.clientX; ly = e.clientY; st = Date.now(); el.setPointerCapture(e.pointerId); });
+  el.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - lx, dy = e.clientY - ly; lx = e.clientX; ly = e.clientY;
+    if (act && act.ph === 'sel') { act.ry += dx*.012; act.rx += dy*.012; } else { ring.rotation.y += dx*.008; vel = dx*.0025; } });
+  const fin = e => { if (!drag) return; drag = false; if (e.type === 'pointerup' && Math.abs(e.clientX - sx) < 8 && Date.now() - st < 500) toca(e); };
+  el.addEventListener('pointerup', fin); el.addEventListener('pointercancel', fin);
+
+  const visible = vigila(box, t => {
+    const A = act; if (!drag && !A) { ring.rotation.y += .0035 + vel; vel *= .95; }
+    if (visible() && !asmOn) asmOn = true;
+    if (asmOn && asm < 1) { asm = Math.min(1, asm + .005);
+      for (let i = 0; i < N; i++) { let k = Math.min(1, Math.max(0, asm*1.35 - (i/N)*.35)); k = 1 - Math.pow(1-k, 3); const j = i*3;
+        pos[j] = st0[j] + (tgt[j]-st0[j])*k; pos[j+1] = st0[j+1] + (tgt[j+1]-st0[j+1])*k; pos[j+2] = st0[j+2] + (tgt[j+2]-st0[j+2])*k; }
+      g.attributes.position.needsUpdate = true; }
+    nick.rotation.y -= .003; heart.scale.setScalar(1 + .04*Math.sin(t*3) + .03*Math.sin(t*6)); heart.rotation.y = Math.sin(t*.4)*.35;
+    cam.position.x += (GIRO.x*10 - cam.position.x)*.05; cam.position.y += (4 - GIRO.y*8 - cam.position.y)*.05; cam.lookAt(0, 0, 0);
+    meshes.forEach(m => { if (!A || m !== A.m) m.lookAt(cam.position); });
+    if (A) { const m = A.m;
+      if (A.ph === 'close') { tp.copy(A.home).applyMatrix4(ring.matrixWorld); tq.copy(cam.quaternion); ts.copy(A.base); }
+      else { cam.getWorldDirection(tv); tp.copy(cam.position).addScaledVector(tv, 22); tq.copy(cam.quaternion).multiply(qu.setFromEuler(eu.set(A.rx, A.ry, 0))); ts.copy(A.ts); }
+      m.position.lerp(tp, .12); m.scale.lerp(ts, .12); m.quaternion.slerp(tq, .14);
+      if (A.ph === 'close' && m.position.distanceTo(tp) < .3) { ring.attach(m); m.position.copy(A.home); m.scale.copy(A.base); act = null; box.classList.remove('sel'); box.style.touchAction = ''; } }
+    R.render(sc, cam);
+  });
+})();
+
+/* --- Pastel 3D --- */
+(function () {
+  const box = $('#c3d');
+  if (typeof THREE === 'undefined') { $('#pastel').style.display = 'none'; return; }
+  const {R, mob, el, sc, cam} = mkRender(box, 45, .1), V = (x, y) => new THREE.Vector2(x, y);
+  sc.add(new THREE.AmbientLight(0xffe6f0, .6));
+  const pl = new THREE.PointLight(0xffc47a, 1.6, 90); pl.position.set(0, 24, 4); sc.add(pl);
+  const dl = new THREE.DirectionalLight(0xffffff, .6); dl.position.set(12, 22, 16); sc.add(dl);
+  const rim = new THREE.PointLight(0x9fd8f5, 1.1, 120); rim.position.set(-16, 12, -22); sc.add(rim);
+  const cake = new THREE.Group(); sc.add(cake);
+  const mt = (c, r = .5, m = .05) => new THREE.MeshStandardMaterial({color: c, roughness: r, metalness: m, side: THREE.DoubleSide});
+  const add = (g, mat, x, y, z) => { const m = new THREE.Mesh(g, mat); m.position.set(x, y, z); cake.add(m); return m; };
+  const oro = mt(0xf2cf8e, .3, .45);
+  add(new THREE.CylinderGeometry(13, 13.4, .7, 64), oro, 0, -.35, 0); add(new THREE.CylinderGeometry(2.6, 4.2, 3.2, 32), oro, 0, -2.3, 0); add(new THREE.CylinderGeometry(5.2, 5.2, .5, 48), oro, 0, -4.15, 0);
+  const glow = document.createElement('canvas'); glow.width = glow.height = 128; const gx = glow.getContext('2d'), gg = gx.createRadialGradient(64,64,4,64,64,64); gg.addColorStop(0,'rgba(242,207,142,.55)'); gg.addColorStop(1,'rgba(242,207,142,0)'); gx.fillStyle = gg; gx.fillRect(0,0,128,128);
+  const gl = new THREE.Mesh(new THREE.CircleGeometry(26, 48), new THREE.MeshBasicMaterial({map: new THREE.CanvasTexture(glow), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false})); gl.rotation.x = -Math.PI/2; gl.position.y = -4.4; cake.add(gl);
+
+  const tiers = [];
+  function tier(r, h, y, c, icing) {
+    const q = .45, pts = [V(0, 0), V(r - q, 0)];
+    for (let a = 1; a <= 4; a++) pts.push(V(r - q + q*Math.sin(a*Math.PI/8), q - q*Math.cos(a*Math.PI/8)));
+    pts.push(V(r, h - q)); for (let a = 1; a <= 4; a++) pts.push(V(r - q + q*Math.cos(a*Math.PI/8), h - q + q*Math.sin(a*Math.PI/8))); pts.push(V(0, h));
+    add(new THREE.LatheGeometry(pts, 64), mt(c, .65), 0, y, 0);
+    const ic = mt(icing, .3, .02), top = y + h; add(new THREE.CylinderGeometry(r + .1, r + .1, .5, 64), ic, 0, top - .15, 0);
+    const n = Math.round(r*3);
+    for (let i = 0; i < n; i++) { const a = i/n*6.283, L = .9 + ((i*7) % 5)*.4, x = Math.cos(a)*(r + .1), z = Math.sin(a)*(r + .1);
+      add(new THREE.CylinderGeometry(.34, .34, L, 10), ic, x, top - .3 - L/2, z); add(new THREE.SphereGeometry(.34, 10, 8), ic, x, top - .3 - L, z); }
+    const np = Math.round(r*3.4); for (let i = 0; i < np; i++) { const a = i/np*6.283; add(new THREE.SphereGeometry(.36, 10, 8), oro, Math.cos(a)*(r + .05), y + .36, Math.sin(a)*(r + .05)); }
+    tiers.push({r, h, y}); return top;
+  }
+  tier(9, 5.2, 0, 0xe8a0b4, 0xfff4e6); tier(6.4, 4.6, 5.2, 0xfff4e6, 0xe8a0b4); const top = tier(4, 4, 9.8, 0xe8a0b4, 0xfff4e6);
+
+  const NS = mob ? 160 : 320, sp = new THREE.InstancedMesh(new THREE.BoxGeometry(.28, .09, .09), mt(0xffffff, .5), NS), d = new THREE.Object3D(), pal = [0xf2cf8e, 0xffffff, 0xff7aa8, 0xc9b5d6, 0xffb347];
+  for (let i = 0; i < NS; i++) { const t = tiers[i % 3], a = Math.random()*6.283, rr = t.r + .04; d.position.set(Math.cos(a)*rr, t.y + .9 + Math.random()*(t.h - 2.8), Math.sin(a)*rr); d.rotation.set(Math.random()*3, Math.random()*3, Math.random()*3); d.updateMatrix(); sp.setMatrixAt(i, d.matrix); sp.setColorAt(i, new THREE.Color(pal[i % 5])); }
+  cake.add(sp);
+
+  // Fresas
+  for (let i = 0; i < 6; i++) { const a = i/6*6.283 + .5, x = Math.cos(a)*3.1, z = Math.sin(a)*3.1;
+    const f = add(new THREE.SphereGeometry(.58, 14, 12), mt(0xd63a5c, .35), x, top + .5, z); f.scale.set(1, 1.18, 1);
+    add(new THREE.ConeGeometry(.32, .3, 6), mt(0x2f6b3a, .7), x, top + 1.2, z); }
+  // Corazón sobre el pastel
+  const hs = new THREE.Shape(); hs.moveTo(0, -1.1); hs.bezierCurveTo(-.4, -.7, -1.3, -.2, -1.3, .45); hs.bezierCurveTo(-1.3, 1.1, -.35, 1.3, 0, .7); hs.bezierCurveTo(.35, 1.3, 1.3, 1.1, 1.3, .45); hs.bezierCurveTo(1.3, -.2, .4, -.7, 0, -1.1);
+  const hg = new THREE.ExtrudeGeometry(hs, {depth: .5, bevelEnabled: true, bevelSize: .14, bevelThickness: .14, bevelSegments: 3}); hg.center();
+  const hm = add(hg, new THREE.MeshStandardMaterial({color: 0xff5c8a, emissive: 0x55112a, roughness: .3, metalness: .15}), 0, top + 3.4, 0); add(new THREE.CylinderGeometry(.07, .07, 1.8, 8), oro, 0, top + 1.3, 0);
+  // Velas
+  const fl = document.createElement('canvas'); fl.width = fl.height = 64; const fx = fl.getContext('2d'), fg = fx.createRadialGradient(32,40,2,32,36,30); fg.addColorStop(0,'#fff'); fg.addColorStop(.3,'#ffd27a'); fg.addColorStop(.7,'rgba(255,140,40,.4)'); fg.addColorStop(1,'rgba(255,140,40,0)'); fx.fillStyle = fg; fx.fillRect(0,0,64,64);
+  const flT = new THREE.CanvasTexture(fl), flames = [];
+  for (let i = 0; i < 5; i++) { const a = i/5*6.283 + 1.1, x = Math.cos(a)*2.2, z = Math.sin(a)*2.2;
+    add(new THREE.CylinderGeometry(.22, .22, 2.4, 12), mt(i % 2 ? 0xe8a0b4 : 0xfff4e6), x, top + 1.2, z);
+    const f = new THREE.Sprite(new THREE.SpriteMaterial({map: flT, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false})); f.position.set(x, top + 3.3, z); f.scale.set(1.8, 2.6, 1); cake.add(f); flames.push(f); }
+  if (CONFIG.edad) { const n = new THREE.Sprite(new THREE.SpriteMaterial({transparent: true, depthWrite: false, map: mkTxt(256, 256, (x, w, h) => { x.fillStyle = '#f2cf8e'; x.font = '170px "Pinyon Script", cursive'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.shadowColor = '#e8a0b4'; x.shadowBlur = 24; x.fillText(String(CONFIG.edad), w/2, h/2); })})); n.scale.set(10, 10, 1); n.position.y = top + 10; cake.add(n); }
+  const spk = new Float32Array(450); for (let i = 0; i < 150; i++) { const a = Math.random()*6.283, r = 14 + Math.random()*18; spk[i*3] = Math.cos(a)*r; spk[i*3+1] = Math.random()*32 - 4; spk[i*3+2] = Math.sin(a)*r; }
+  const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(spk, 3)); const spark = new THREE.Points(sg, new THREE.PointsMaterial({size: .7, color: 0xf2cf8e, transparent: true, opacity: .8, blending: THREE.AdditiveBlending, depthWrite: false})); sc.add(spark);
+  new ResizeObserver(() => { const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; R.setSize(w, h); cam.aspect = w/h; cam.position.set(0, 15, w/h < .9 ? 76 : 54); cam.updateProjectionMatrix(); }).observe(box);
+  let lit = true, drag = false, lx = 0, sx = 0, st = 0;
+  el.addEventListener('pointerdown', e => { drag = true; lx = sx = e.clientX; st = Date.now(); el.setPointerCapture(e.pointerId); });
+  el.addEventListener('pointermove', e => { if (drag) { cake.rotation.y += (e.clientX - lx)*.01; lx = e.clientX; } });
+  const fin = e => { if (!drag) return; drag = false; if (e.type === 'pointerup' && Math.abs(e.clientX - sx) < 8 && Date.now() - st < 500) {
+    lit = !lit; flames.forEach(f => f.visible = lit); pl.intensity = lit ? 1.6 : .4; navigator.vibrate && navigator.vibrate(30);
+    $('#cCap').textContent = lit ? 'Vuelve a prenderlas y pide otro deseo, ' + pickApodo() : '¡Que se cumpla tu deseo, ' + pickApodo() + '! ✨'; if (!lit) confeti(150); } };
+  el.addEventListener('pointerup', fin); el.addEventListener('pointercancel', fin);
+  vigila(box, t => { if (!drag) cake.rotation.y += .004;
+    flames.forEach((f, i) => { const k = 1 + .12*Math.sin(t*9 + i*2) + .05*Math.sin(t*17 + i); f.scale.set(1.8*k, 2.6*k, 1); });
+    hm.position.y = top + 3.4 + .12*Math.sin(t*2); if (lit) pl.intensity = 1.5 + .15*Math.sin(t*11); spark.rotation.y = t*.05;
+    cam.position.x += (GIRO.x*8 - cam.position.x)*.05; cam.lookAt(0, 11, 0); R.render(sc, cam); });
+})();
+
+/* --- Rosas 3D --- */
+(function () {
+  const box = $('#r3d');
+  if (typeof THREE === 'undefined') { $('#rosas').style.display = 'none'; return; }
+  const {R, mob, el, sc, cam} = mkRender(box, 45, .1);
+  sc.add(new THREE.AmbientLight(0xffd6e0, .8)); const dl = new THREE.DirectionalLight(0xffffff, .9); dl.position.set(8, 15, 12); sc.add(dl);
+  const pl = new THREE.PointLight(0xff7a9c, .9, 60); pl.position.set(0, 4, 12); sc.add(pl);
+  const bq = new THREE.Group(); sc.add(bq);
+  const verde = new THREE.MeshStandardMaterial({color: 0x2f6b3a, roughness: .7, side: THREE.DoubleSide});
+
+  // Pétalos con forma de copa, borde rizado y degradado
+  const rimLuz = new THREE.PointLight(0x9fd8f5, .8, 70); rimLuz.position.set(-14, 8, -6); sc.add(rimLuz);
+  function petalo(cup, rizo) {
+    const g = new THREE.PlaneGeometry(1, 1, 12, 12), p = g.attributes.position, col = [];
+    for (let i = 0; i < p.count; i++) { const u = p.getX(i)*2, t = p.getY(i) + .5;
+      const w = Math.pow(Math.sin(Math.PI*(t*.64 + .05)), .65), ang = u*cup;
+      p.setXYZ(i, Math.sin(ang)/cup*.58*w, t - .12*Math.pow(u, 4)*t + .025*Math.sin(u*8)*Math.pow(t, 4),
+        -(1 - Math.cos(ang))/cup*.58*w + rizo*Math.pow(Math.max(0, t - .55)/.45, 2) + .12*Math.sin(t*3.14));
+      const l = .42 + .62*Math.pow(t, .8) + (t > .92 ? .14 : 0) - .08*(1 - Math.abs(u))*(1 - t); col.push(l, l, l); }
+    g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.computeVertexNormals(); return g;
+  }
+  const geos = [petalo(1.9, -.08), petalo(1.65, 0), petalo(1.35, .12), petalo(1.05, .26), petalo(.85, .4)];
+  const hoja = (() => { const g = new THREE.PlaneGeometry(1, 1, 6, 16), p = g.attributes.position, col = [];
+    for (let i = 0; i < p.count; i++) { const u = p.getX(i)*2, t = p.getY(i) + .5, w = Math.sin(Math.PI*t)*(1 - .4*t)*(1 + .1*(Math.floor(t*16) % 2));
+      p.setXYZ(i, u*.5*w, t, .18*Math.abs(u)*w - .25*t*t); const l = Math.abs(u) < .05 ? 1.5 : .75 + .35*t; col.push(l, l, l); }
+    g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.computeVertexNormals(); return g; })();
+  const matHoja = new THREE.MeshStandardMaterial({color: 0x2f7a43, vertexColors: true, side: THREE.DoubleSide, roughness: .6});
+
+  function rosa(color) {
+    const h = new THREE.Group(), K = mob ? 30 : 40, pet = [];
+    const mat = new THREE.MeshStandardMaterial({color, vertexColors: true, side: THREE.DoubleSide, roughness: .48, emissive: new THREE.Color(color).multiplyScalar(.1)});
+    for (let k = 0; k < K; k++) { const q = k/(K - 1), piv = new THREE.Group(), m = new THREE.Mesh(geos[Math.min(4, Math.floor(q*5))], mat);
+      piv.rotation.y = k*2.39996; m.position.set(0, -.22*q, .02 + .42*q); m.userData.rx = -.14 + 1.3*Math.pow(q, 1.5) + (Math.random() - .5)*.08;
+      const t = .55 + 1.05*Math.pow(q, .8); m.scale.set(t*1.05, .75 + .8*q, t); piv.add(m); h.add(piv); pet.push(m); }
+    for (let i = 0; i < 5; i++) { const piv = new THREE.Group(), m = new THREE.Mesh(hoja, matHoja); piv.rotation.y = i*1.2566; m.position.set(0, -.25, .3); m.rotation.x = 1.95; m.scale.set(.55, 1.7, 1); piv.add(m); h.add(piv); }
+    const c = new THREE.Mesh(new THREE.SphereGeometry(.45, 12, 10), matHoja.clone()); c.material.vertexColors = false; c.position.y = -.3; h.add(c);
+    h.userData.pet = pet; return h;
+  }
+
+  const up = new THREE.Vector3(0, 1, 0), B = new THREE.Vector3(0, -13, 0), heads = [];
+  const cols = ['#d0103a', '#e8547a', '#f48fb1', '#b8002e', '#7ec4ee', '#ff6f91', '#c2185b', '#f8bbd0', '#d81b60', '#a9dcf7', '#c8102e', '#f06292'];
+  const pts = [new THREE.Vector3(0, 3.6, 0)];
+  for (let i = 0; i < 6; i++) { const a = i/6*6.283 + .3; pts.push(new THREE.Vector3(Math.cos(a)*3.9, 1 + (i % 2)*.8, Math.sin(a)*3.9)); }
+  for (let i = 0; i < 5; i++) { const a = i/5*6.283; pts.push(new THREE.Vector3(Math.cos(a)*6.4, -2 + (i % 2)*.7, Math.sin(a)*6.4)); }
+  const tallo = new THREE.MeshStandardMaterial({color: 0x2f6b3a, roughness: .7});
+  pts.forEach((H, i) => {
+    const d = H.clone().sub(B), len = d.length(), dir = d.clone().normalize();
+    const st = new THREE.Mesh(new THREE.CylinderGeometry(.12, .16, len, 8), tallo); st.position.copy(B).addScaledVector(dir, len/2); st.quaternion.setFromUnitVectors(up, dir); bq.add(st);
+    for (let k = 0; k < 2; k++) { const lf = new THREE.Mesh(hoja, matHoja); lf.scale.set(1.7, 3, 1.5); lf.position.copy(B).addScaledVector(dir, len*(.66 + k*.16)); lf.rotation.set(.8, i*1.3 + k*3, (k ? -1 : 1)*.7); bq.add(lf); }
+    const h = rosa(cols[i]); h.position.copy(H); h.quaternion.setFromUnitVectors(up, dir); h.rotateY(i*1.7);
+    Object.assign(h.userData, {s: i ? 1.12 + (i % 3)*.08 : 1.45, p: 0}); h.scale.setScalar(h.userData.s); bq.add(h); heads.push(h);
+  });
+  // Nube de florecitas
+  const gy = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.18, 0), new THREE.MeshStandardMaterial({color: 0xffffff, emissive: 0x445566, roughness: .8}), 220), dm = new THREE.Object3D();
+  for (let i = 0; i < 220; i++) { const a = Math.random()*6.283, r = 2.5 + Math.random()*5.5; dm.position.set(Math.cos(a)*r, 1.8 + Math.random()*2.4 - r*.62, Math.sin(a)*r); dm.scale.setScalar(.5 + Math.random()); dm.updateMatrix(); gy.setMatrixAt(i, dm.matrix); } bq.add(gy);
+  // Envoltura de papel con borde ondulado
+  const papel = (arriba, alto, y, color, opacity) => { const g = new THREE.CylinderGeometry(arriba, 1, alto, 56, 1, true), p = g.attributes.position;
+    for (let i = 0; i < p.count; i++) if (p.getY(i) > 0) p.setY(i, p.getY(i) + .8*Math.sin(Math.atan2(p.getZ(i), p.getX(i))*7));
+    g.computeVertexNormals(); const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({color, side: THREE.DoubleSide, roughness: .8, transparent: opacity < 1, opacity})); m.position.y = y; bq.add(m); };
+  papel(6.6, 8, -7.8, 0xfff4e6, .92); papel(6.2, 7, -8.6, 0x9fd8f5, 1);
+  // Lazo
+  const cinta = new THREE.MeshStandardMaterial({color: 0xf2cf8e, roughness: .3, metalness: .45, side: THREE.DoubleSide});
+  const nudo = new THREE.Mesh(new THREE.TorusGeometry(2.55, .28, 10, 48), cinta); nudo.rotation.x = Math.PI/2; nudo.position.y = -9.7; bq.add(nudo);
+  const mono = new THREE.Group(); mono.position.set(0, -9.7, 2.9); bq.add(mono);
+  [-1, 1].forEach(l => { const o = new THREE.Mesh(new THREE.TorusGeometry(1.1, .26, 10, 32), cinta); o.scale.set(1.25, .65, 1); o.position.x = l*1.3; o.rotation.z = l*.35; mono.add(o);
+    const c = new THREE.Mesh(new THREE.BoxGeometry(.55, 3, .08), cinta); c.position.set(l*.75, -1.5, 0); c.rotation.z = l*.4; mono.add(c); });
+  mono.add(new THREE.Mesh(new THREE.SphereGeometry(.5, 16, 12), cinta));
+  let flor = 0;
+
+  // Pétalos que caen
+  const NP = mob ? 70 : 130, pp = new Float32Array(NP*3), pv = new Float32Array(NP*3);
+  const respawn = (i, y) => { pp[i*3] = (Math.random() - .5)*34; pp[i*3+1] = y; pp[i*3+2] = (Math.random() - .5)*34; pv[i*3] = 0; pv[i*3+1] = -.03 - Math.random()*.035; pv[i*3+2] = 0; };
+  for (let i = 0; i < NP; i++) respawn(i, Math.random()*36 - 14);
+  const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pp, 3));
+  const dk = document.createElement('canvas'); dk.width = dk.height = 32; const dx = dk.getContext('2d'), dg = dx.createRadialGradient(16,16,1,16,16,15); dg.addColorStop(0,'#fff'); dg.addColorStop(1,'rgba(255,255,255,0)'); dx.fillStyle = dg; dx.fillRect(0,0,32,32);
+  sc.add(new THREE.Points(pg, new THREE.PointsMaterial({size: 1, map: new THREE.CanvasTexture(dk), color: 0xff7a9c, transparent: true, depthWrite: false, opacity: .85})));
+  let pi = 0;
+  new ResizeObserver(() => { const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; R.setSize(w, h); cam.aspect = w/h; cam.position.set(0, -1, w/h < .9 ? 58 : 42); cam.updateProjectionMatrix(); }).observe(box);
+
+  const rc = new THREE.Raycaster(), v2 = new THREE.Vector2(); let drag = false, lx = 0, sx = 0, st = 0, vel = 0;
+  function toca(e) { const r = el.getBoundingClientRect(); v2.set((e.clientX - r.left)/r.width*2 - 1, -((e.clientY - r.top)/r.height)*2 + 1); rc.setFromCamera(v2, cam);
+    const hit = rc.intersectObjects(heads, true)[0]; if (!hit) return; let o = hit.object; while (o && !heads.includes(o)) o = o.parent; if (!o) return;
+    o.userData.p = 1; navigator.vibrate && navigator.vibrate(25); const wp = new THREE.Vector3(); o.getWorldPosition(wp);
+    for (let k = 0; k < 28; k++) { const i = (pi++) % NP, a = Math.random()*6.283, v = .12 + Math.random()*.25; pp[i*3] = wp.x; pp[i*3+1] = wp.y + 1; pp[i*3+2] = wp.z; pv[i*3] = Math.cos(a)*v; pv[i*3+1] = Math.random()*.3; pv[i*3+2] = Math.sin(a)*v; }
+    $('#rCap').textContent = 'Para ti, ' + pickApodo() + ' 🌹'; }
+  el.addEventListener('pointerdown', e => { drag = true; lx = sx = e.clientX; st = Date.now(); el.setPointerCapture(e.pointerId); });
+  el.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - lx; lx = e.clientX; bq.rotation.y += dx*.01; vel = dx*.003; });
+  const fin = e => { if (!drag) return; drag = false; if (e.type === 'pointerup' && Math.abs(e.clientX - sx) < 8 && Date.now() - st < 500) toca(e); };
+  el.addEventListener('pointerup', fin); el.addEventListener('pointercancel', fin);
+
+  vigila(box, t => {
+    if (!drag) { bq.rotation.y += .004 + vel; vel *= .95; }
+    flor = Math.min(1, flor + .006);
+    heads.forEach(h => { const u = h.userData, ab = (.2 + .8*flor) + .25*Math.sin((1 - u.p)*Math.PI)*(u.p > 0); u.pet.forEach(m => m.rotation.x = m.userData.rx*ab); if (u.p > 0) { u.p = Math.max(0, u.p - .02); h.scale.setScalar(u.s*(1 + .3*Math.sin((1 - u.p)*Math.PI))); } });
+    for (let i = 0; i < NP; i++) { const j = i*3; pp[j] += pv[j] + Math.sin(t + i)*.01; pp[j+1] += pv[j+1]; pp[j+2] += pv[j+2]; pv[j] *= .985; pv[j+2] *= .985; if (pv[j+1] >= -.05) pv[j+1] = Math.max(-.05, pv[j+1] - .006); if (pp[j+1] < -16) respawn(i, 22); }
+    pg.attributes.position.needsUpdate = true;
+    cam.position.x += (GIRO.x*8 - cam.position.x)*.05; cam.lookAt(0, -3, 0); R.render(sc, cam);
+  });
+})();
+
+/* Barra de progreso y corazones al tocar */
+const prog = $('#prog');
+addEventListener('scroll', () => { prog.style.width = (scrollY / (document.documentElement.scrollHeight - innerHeight) * 100) + '%'; }, {passive: true});
+addEventListener('pointerdown', e => {
+  if (document.body.classList.contains('cerrado')) return;
+  for (let i = 0; i < 6; i++) { const h = document.createElement('div'); h.className = 'toque'; h.textContent = i === 0 && Math.random() < .5 ? pickApodo() : '♥';
+    h.style.left = e.clientX + 'px'; h.style.top = e.clientY + 'px'; h.style.fontSize = h.textContent.length > 1 ? '30px' : (12 + Math.random()*14) + 'px'; if (h.textContent.length > 1) h.classList.add('t');
+    h.style.setProperty('--dx', (Math.random()*100-50) + 'px'); h.style.setProperty('--dy', (-40 - Math.random()*80) + 'px');
+    document.body.appendChild(h); setTimeout(() => h.remove(), 1000); }
+});
+
+/* Sorpresa final */
+$('#btnDeseo').onclick = function () {
+  if (this.disabled) return;
+  const b = this, el = $('#deseo'), t = [...CONFIG.deseoFinal];
+  b.disabled = true; el.textContent = ''; confeti(260); fuegos();
+  granFinal(() => { let i = 0; el.scrollIntoView({behavior: 'smooth', block: 'center'});
+    const w = setInterval(() => { el.textContent += t[i++]; if (i >= t.length) { clearInterval(w); b.disabled = false; b.textContent = 'Te quiero muchísimo 💛'; } }, 55); });
+};
+
+/* Contador de tiempo juntos */
+(function () {
+  const ini = new Date(CONFIG.desde), box = $('#contador');
+  if (isNaN(ini)) { $('#tiempo').style.display = 'none'; return; }
+  const nombres = ['años','meses','días','horas','minutos','segundos'];
+  box.innerHTML = nombres.map(n => `<div><b>0</b><span>${n}</span></div>`).join('');
+  const nums = box.querySelectorAll('b');
+  const suma = m => { const d = new Date(ini); d.setDate(1); d.setMonth(d.getMonth() + m); d.setDate(Math.min(ini.getDate(), new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate())); return d; };
+  const tic = () => { const now = new Date(); let m = (now.getFullYear() - ini.getFullYear())*12 + now.getMonth() - ini.getMonth();
+    if (suma(m) > now) m--; m = Math.max(0, m); const r = Math.max(0, Math.floor((now - suma(m))/1000));
+    [Math.floor(m/12), m % 12, Math.floor(r/86400), Math.floor(r/3600) % 24, Math.floor(r/60) % 60, r % 60].forEach((v, i) => nums[i].textContent = v); };
+  tic(); setInterval(tic, 1000);
+})();
+
+/* Sobre */
+$('#sobre').onclick = function () {
+  if (this.classList.contains('abre')) return;
+  this.classList.add('abre'); navigator.vibrate && navigator.vibrate(30);
+  setTimeout(() => { $('#carta').classList.add('abierta'); confeti(60); }, 1200);
+};
+
+/* Mensaje de voz: baja la música mientras suena */
+(function () {
+  const v = $('#vozAudio'), b = $('#btnVoz'), barra = $('#vozBarra i'); let pausada = false, bajada = false;
+  if (!CONFIG.voz) { $('#voz').style.display = 'none'; return; }
+  v.onerror = () => $('#voz').style.display = 'none'; v.src = CONFIG.voz;
+  b.onclick = () => v.paused ? v.play().catch(() => {}) : v.pause();
+  const restaura = () => { b.textContent = '▶ Oír mi mensaje'; if (bajada) audio.volume = .7; if (pausada) audio.play().catch(() => {}); bajada = pausada = false; setTimeout(estado, 120); };
+  v.onplay = () => { $('#vid').pause(); b.textContent = '❚❚ Pausar mensaje';
+    if (!audio.paused) { audio.volume = .12; bajada = true; if (audio.volume > .2) { audio.pause(); pausada = true; } } };
+  v.onpause = v.onended = restaura;
+  v.ontimeupdate = () => barra.style.width = (v.currentTime / v.duration * 100 || 0) + '%';
+  $('#vid').addEventListener('play', () => v.pause());
+})();
+
+function brillo() { const k = document.createElement('canvas'); k.width = k.height = 64; const x = k.getContext('2d'), g = x.createRadialGradient(32,32,1,32,32,31);
+  g.addColorStop(0,'#fff'); g.addColorStop(.25,'rgba(255,255,255,.85)'); g.addColorStop(1,'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0,0,64,64); return new THREE.CanvasTexture(k); }
+function puntos(arr, color, size, map) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(arr, 3));
+  return new THREE.Points(g, new THREE.PointsMaterial({size, color, map, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending})); }
+
+/* --- Constelación J ♥ L --- */
+(function () {
+  const box = $('#l3d');
+  if (typeof THREE === 'undefined') { $('#cielo').style.display = 'none'; return; }
+  const {R, mob, el, sc, cam} = mkRender(box, 50, .1), tex = brillo(), g = new THREE.Group(); sc.add(g);
+  const k = document.createElement('canvas'); k.width = k.height = 128; const x = k.getContext('2d');
+  x.drawImage(tex.image, 32, 32);
+  [[64,4,64,124],[4,64,124,64]].forEach(([a,b,c,d]) => { const gr = x.createLinearGradient(a,b,c,d); gr.addColorStop(0,'rgba(255,255,255,0)'); gr.addColorStop(.5,'#fff'); gr.addColorStop(1,'rgba(255,255,255,0)'); x.strokeStyle = gr; x.lineWidth = 3; x.beginPath(); x.moveTo(a,b); x.lineTo(c,d); x.stroke(); });
+  const flor = new THREE.CanvasTexture(k), V = p => new THREE.Vector3(p[0], p[1], 0);
+  const recta = (a, b) => new THREE.LineCurve3(V(a), V(b)), curva = p => new THREE.CatmullRomCurve3(p.map(V), false, 'centripetal');
+  const corazonC = []; for (let i = 0; i <= 40; i++) { const t = i/40*6.283; corazonC.push([16*Math.pow(Math.sin(t),3)*.17, (13*Math.cos(t) - 5*Math.cos(2*t) - 2*Math.cos(3*t) - Math.cos(4*t))*.17]); }
+  const trazos = [];
+  const aditivo = (color, opacity) => new THREE.MeshBasicMaterial({color, transparent: true, opacity, depthWrite: false, blending: THREE.AdditiveBlending});
+  function traza(c, color, ini, dur, puntas) {
+    const n = 90, nucleo = new THREE.Mesh(new THREE.TubeGeometry(c, n, .2, 8, false), aditivo(0xffffff, .85)), halo = new THREE.Mesh(new THREE.TubeGeometry(c, n, .65, 8, false), aditivo(color, .22));
+    const polvo = [], cuantos = Math.round(c.getLength()*(mob ? 14 : 24));
+    for (let i = 0; i < cuantos; i++) { const q = c.getPointAt(i/cuantos), a = Math.random()*6.283, r = Math.pow(Math.random(), 2)*1.1;
+      polvo.push(q.x + Math.cos(a)*r, q.y + Math.sin(a)*r, (Math.random()-.5)*1.4); }
+    const d = puntos(polvo, color, .5, tex);
+    const e = puntas.map(t => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({map: flor, color: 0xffffff, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending})); sp.position.copy(c.getPointAt(t)); g.add(sp); return {sp, t}; });
+    g.add(nucleo, halo, d); trazos.push({nucleo, halo, d, e, ini, dur, n, total: cuantos});
+  }
+  const C = 0x9fd8f5;
+  // J: remate superior y gancho
+  traza(recta([-12.8,7], [-4.8,7]), C, 0, .5, [0, 1]);
+  traza(curva([[-7.6,7], [-7.6,2.5], [-7.6,-2.5], [-8.4,-5.6], [-10.2,-6.8], [-12.1,-5.8], [-12.7,-3.4]]), C, .5, 1, [.3, 1]);
+  // corazón entre las dos
+  traza(curva(corazonC), 0xff8fab, 1.5, .8, [0]);
+  // L: remate, palo, base y pie
+  traza(recta([5.4,7], [9.6,7]), C, 2.3, .3, [0, 1]);
+  traza(recta([7.5,7], [7.5,-6.6]), C, 2.6, .7, [.5]);
+  traza(recta([5.4,-6.6], [13,-6.6]), C, 3.3, .5, [0, 1]);
+  traza(recta([13,-6.6], [13,-3.8]), C, 3.8, .3, [1]);
+  const fondo = []; for (let i = 0; i < (mob ? 500 : 900); i++) fondo.push((Math.random()-.5)*90, (Math.random()-.5)*60, -8 - Math.random()*30);
+  const cielo = puntos(fondo, 0xcfeaff, .4, tex); sc.add(cielo);
+  // letras arriba y Saturno abajo
+  g.scale.setScalar(.9); g.position.y = 7.5;
+  sc.add(new THREE.AmbientLight(0xbfd8ff, .55)); const sol = new THREE.DirectionalLight(0xfff0d6, 1); sol.position.set(-12, 8, 14); sc.add(sol);
+  const sistema = new THREE.Group(); sistema.position.y = -8; sistema.scale.setScalar(.78); sistema.rotation.set(.38, 0, -.22); sc.add(sistema);
+  const bandas = mkTxt(512, 256, (x, w, h) => { const gr = x.createLinearGradient(0,0,0,h);
+    ['#8fc4e8','#f2cf8e','#fff0d4','#e8a0b4','#f2cf8e','#9fd8f5','#fff4e6','#f2cf8e','#c9a0c8','#8fc4e8'].forEach((c, i) => gr.addColorStop(i/9, c)); x.fillStyle = gr; x.fillRect(0,0,w,h);
+    for (let i = 0; i < 70; i++) { x.fillStyle = i % 2 ? 'rgba(255,255,255,.12)' : 'rgba(120,70,100,.1)'; x.fillRect(0, (i*47) % h, w, 1 + i % 3); } });
+  const planeta = new THREE.Mesh(new THREE.SphereGeometry(5.6, 48, 48), new THREE.MeshStandardMaterial({map: bandas, roughness: .75, emissive: 0x1a1020})); sistema.add(planeta);
+  const anillos = new THREE.Group(); sistema.add(anillos);
+  const anillo = (r1, r2, n, color) => { const a = []; for (let i = 0; i < n*(mob ? 1 : 1.7); i++) { const t = Math.random()*6.283, r = r1 + Math.random()*(r2 - r1); a.push(Math.cos(t)*r, (Math.random()-.5)*.15, Math.sin(t)*r); }
+    const o = puntos(a, color, .34, tex); anillos.add(o); return o; };
+  const capas = [anillo(7.2, 8.6, 900, 0xe8a0b4), anillo(8.8, 10.6, 1600, 0xf2cf8e), anillo(11.2, 12.6, 1000, 0x9fd8f5)];
+  let p = 0, drag = false, lx = 0, sx = 0, ry = 0, luz = 0;
+  el.addEventListener('pointerdown', e => { drag = true; lx = sx = e.clientX; el.setPointerCapture(e.pointerId); });
+  el.addEventListener('pointermove', e => { if (drag) { ry += (e.clientX - lx)*.01; lx = e.clientX; } });
+  el.addEventListener('pointerup', e => { drag = false; if (Math.abs(e.clientX - sx) < 8) { p = 0; luz = 1; navigator.vibrate && navigator.vibrate(25); } });
+  el.addEventListener('pointercancel', () => drag = false);
+  new ResizeObserver(() => { const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; R.setSize(w, h); cam.aspect = w/h; cam.position.z = Math.max(36, 31/cam.aspect); cam.updateProjectionMatrix(); }).observe(box);
+  vigila(box, t => {
+    p = Math.min(5, p + .016);
+    trazos.forEach((tr, i) => { const q = Math.max(0, Math.min(1, (p - tr.ini)/tr.dur)), c = Math.floor(tr.n*q)*48;
+      tr.nucleo.geometry.setDrawRange(0, c); tr.halo.geometry.setDrawRange(0, c); tr.d.geometry.setDrawRange(0, Math.floor(tr.total*q));
+      tr.halo.material.opacity = .2 + .08*Math.sin(t*2 + i);
+      tr.e.forEach((o, j) => { o.sp.visible = q > 0 && o.t <= q; o.sp.scale.setScalar(3 + .9*Math.sin(t*3 + i + j*2)); }); });
+    if (!drag) ry = Math.atan2(Math.sin(ry), Math.cos(ry))*.97;
+    g.rotation.y = ry + Math.sin(t*.5)*.2; sistema.rotation.y = ry;
+    planeta.rotation.y += .004; anillos.rotation.y += .002 + luz*.05; luz *= .97; capas.forEach(c => c.material.size = .34*(1 + luz*1.6)); cielo.rotation.y = Math.sin(t*.08)*.1;
+    cam.position.x += (GIRO.x*6 - cam.position.x)*.05; cam.position.y += (-GIRO.y*4 - cam.position.y)*.05; cam.lookAt(0, 0, 0); R.render(sc, cam);
+  });
+})();
+
+/* --- Pantalla final: corazón + apodo en 3D --- */
+let F3 = null;
+function granFinal(listo) {
+  if (typeof THREE === 'undefined') return listo();
+  const box = $('#fin3d');
+  if (!F3) {
+    const {R, mob, sc, cam} = mkRender(box, 50, .1), tex = brillo(), N = mob ? 2200 : 3600, to = [], col = [];
+    const k = document.createElement('canvas'); k.width = 600; k.height = 200; const x = k.getContext('2d');
+    x.font = '130px "Pinyon Script", cursive'; const ancho = x.measureText(CONFIG.apodoFinal).width; if (ancho > 560) x.font = Math.floor(130*560/ancho) + 'px "Pinyon Script", cursive';
+    x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#fff'; x.fillText(CONFIG.apodoFinal, 300, 100);
+    const d = x.getImageData(0,0,600,200).data, pix = []; for (let y = 0; y < 200; y += 2) for (let X = 0; X < 600; X += 2) if (d[(y*600 + X)*4 + 3] > 128) pix.push([X, y]);
+    const c = new THREE.Color();
+    for (let i = 0; i < N; i++) {
+      if (i < N*.45 || !pix.length) { const t = Math.random()*6.283, r = .92 + Math.random()*.12;
+        to.push(16*Math.pow(Math.sin(t),3)*.7*r, (13*Math.cos(t) - 5*Math.cos(2*t) - 2*Math.cos(3*t) - Math.cos(4*t))*.7*r + 7, (Math.random()-.5)*2); c.set(Math.random() < .7 ? '#ff8fab' : '#f2cf8e'); }
+      else { const q = pix[Math.floor(Math.random()*pix.length)]; to.push((q[0] - 300)*.055, (100 - q[1])*.055 - 10, (Math.random()-.5)); c.set(Math.random() < .75 ? '#9fd8f5' : '#ffffff'); }
+      col.push(c.r, c.g, c.b);
+    }
+    const pts = puntos(new Array(N*3).fill(0), 0xffffff, .65, tex); pts.material.vertexColors = true; pts.geometry.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); sc.add(pts);
+    F3 = {R, sc, cam, pts, to, N, on: false};
+  }
+  const {R, sc, cam, pts, to, N} = F3, pos = pts.geometry.attributes.position;
+  const ajustaF = () => { R.setSize(innerWidth, innerHeight); cam.aspect = innerWidth/innerHeight; cam.position.set(0, 0, Math.max(44, 30/cam.aspect)); cam.updateProjectionMatrix(); };
+  ajustaF(); box.classList.add('on'); F3.on = true; const t0 = performance.now(); let fin = false;
+  const cierra = () => { if (fin) return; fin = true; F3.on = false; box.classList.remove('on'); box.onclick = null; listo(); };
+  setTimeout(() => box.onclick = cierra, 800);
+  (function anima() {
+    if (fin) return; const s = (performance.now() - t0)/1000, q = Math.min(1, s/.6), e = .35 + .65*(1 - Math.pow(1 - q, 3));
+    for (let i = 0; i < N; i++) { const j = i*3;
+      pos.array[j] = to[j]*e + Math.sin(s*3 + i)*.12; pos.array[j+1] = to[j+1]*e + Math.cos(s*2 + i)*.12; pos.array[j+2] = to[j+2]*e; }
+    pos.needsUpdate = true; pts.rotation.y = Math.sin(s*.9)*.18; pts.material.opacity = 1;
+    R.render(sc, cam); requestAnimationFrame(anima);
+  })();
+}
+/* ===== PORTADA: frases de entrada y escena 3D ===== */
+(function () {
+  const P = $('#puerta'), txt = $('#pIntro'), quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const frases = CONFIG.intro || []; let timers = [];
+  const fin = () => { timers.forEach(clearTimeout); txt.classList.remove('v'); P.classList.remove('intro'); };
+  if (frases.length && !quieto) {
+    P.classList.add('intro');
+    frases.forEach((f, i) => { timers.push(setTimeout(() => { txt.textContent = f; txt.classList.add('v'); }, i*2300 + 300)); timers.push(setTimeout(() => txt.classList.remove('v'), i*2300 + 1900)); });
+    timers.push(setTimeout(fin, frases.length*2300 + 300));
+    P.addEventListener('click', () => { if (P.classList.contains('intro')) fin(); });
+  }
+  let salto = 0;
+  $('#vela').addEventListener('click', () => { salto = 1; P.classList.add('soplada'); });
+  if (typeof THREE === 'undefined') return;
+  const box = $('#p3d'), {R, mob, sc, cam} = mkRender(box, 60, .1), tex = brillo(); cam.position.z = 40;
+  // estrellas que viajan hacia ti
+  const N = mob ? 700 : 1300, e = []; for (let i = 0; i < N; i++) e.push((Math.random()-.5)*110, (Math.random()-.5)*110, Math.random()*120 - 80);
+  const estrellas = puntos(e, 0xd8efff, .55, tex); sc.add(estrellas);
+  // corazón de luz que late detrás de la vela
+  const c = []; for (let i = 0; i < (mob ? 900 : 1600); i++) { const t = Math.random()*6.283, r = .9 + Math.pow(Math.random(), 3)*.3;
+    c.push(16*Math.pow(Math.sin(t),3)*r, (13*Math.cos(t) - 5*Math.cos(2*t) - 2*Math.cos(3*t) - Math.cos(4*t))*r, (Math.random()-.5)*3); }
+  const corazon3 = puntos(c, 0xff8fab, .5, tex); sc.add(corazon3);
+  // Saturno pequeño en la esquina
+  const sat = new THREE.Group(); sc.add(sat);
+  sat.add(new THREE.Mesh(new THREE.SphereGeometry(2.2, 32, 32), new THREE.MeshStandardMaterial({color: 0xf2cf8e, roughness: .7})));
+  const a = []; for (let i = 0; i < 700; i++) { const t = Math.random()*6.283, r = 3 + Math.random()*1.8; a.push(Math.cos(t)*r, 0, Math.sin(t)*r); }
+  const anillo = puntos(a, 0x9fd8f5, .28, tex); sat.add(anillo); sat.rotation.set(.45, 0, -.35);
+  sc.add(new THREE.AmbientLight(0xbfd8ff, .5)); const sol = new THREE.DirectionalLight(0xffffff, 1); sol.position.set(-10, 8, 12); sc.add(sol);
+  // estrella fugaz
+  const fugaz = new THREE.Sprite(new THREE.SpriteMaterial({map: tex, color: 0x9fd8f5, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending})); fugaz.scale.set(9, .5, 1); fugaz.material.rotation = -.5; sc.add(fugaz);
+  let mx = 0, my = 0, vel = .05;
+  P.addEventListener('pointermove', ev => { mx = ev.clientX/innerWidth - .5; my = ev.clientY/innerHeight - .5; });
+  const talla = () => { R.setSize(innerWidth, innerHeight); cam.aspect = innerWidth/innerHeight; cam.updateProjectionMatrix();
+    const vh = 23, vw = vh*cam.aspect; sat.position.set(vw*.68, vh*.72, 0); sat.scale.setScalar(Math.min(1, cam.aspect + .25)); corazon3.userData.s = Math.min(1.05, vw/19); };
+  talla(); addEventListener('resize', talla);
+  (function anima(ms) {
+    if (P.classList.contains('abierta') && getComputedStyle(P).visibility === 'hidden') { R.dispose(); R.forceContextLoss(); box.remove(); removeEventListener('resize', talla); return; }
+    const t = (ms || 0)*.001, pos = estrellas.geometry.attributes.position;
+    vel += ((salto ? 2.6 : .05) - vel)*.04;
+    for (let i = 0; i < N; i++) { let z = pos.getZ(i) + vel; if (z > 40) z -= 120; pos.setZ(i, z); } pos.needsUpdate = true;
+    estrellas.material.size = .55 + vel*.5;
+    const lat = 1 + .035*Math.sin(t*4) + .02*Math.sin(t*8);
+    corazon3.scale.setScalar(corazon3.userData.s*lat*(1 + Math.max(0, vel - .05)*.5)); corazon3.rotation.y = Math.sin(t*.5)*.3;
+    anillo.rotation.y = t*.25;
+    const f = (t % 5)/1.2; fugaz.visible = f < 1; fugaz.position.set(-28 + f*40, 26 - f*20, -5); fugaz.material.opacity = Math.sin(Math.min(1, f)*3.14);
+    cam.position.x += (mx*6 - cam.position.x)*.05; cam.position.y += (-my*4 - cam.position.y)*.05; cam.lookAt(0, 0, 0);
+    R.render(sc, cam); requestAnimationFrame(anima);
+  })();
+})();
+</script>
+</body>
+</html>
